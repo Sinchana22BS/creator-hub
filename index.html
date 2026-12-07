@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101525">
+<title>YouTube Creator Hub</title>
+
+<style>
+:root {
+  --bg:#101525;
+  --panel:#192238;
+  --panel2:#202d46;
+  --border:#303d56;
+  --text:#f4f6ff;
+  --muted:#9daac1;
+  --accent:#8175f5;
+  --green:#43c99b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;display:flex}
+.sidebar{
+  width:245px;
+  flex-shrink:0;
+  background:#151e31;
+  border-right:1px solid var(--border);
+  padding:25px 17px;
+}
+.brand{font-size:21px;font-weight:bold;margin-bottom:7px}
+.brand span{color:var(--accent)}
+.tagline{font-size:12px;color:var(--muted);margin-bottom:35px}
+.nav-title{
+  font-size:11px;
+  color:var(--muted);
+  margin:23px 10px 9px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+.nav button{
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:12px;
+  margin:5px 0;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:#cbd5e5;
+}
+.nav button.active,.nav button:hover{
+  background:#292d50;
+  color:white;
+}
+.main{flex:1;min-width:0}
+.topbar{
+  padding:20px 30px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+.topbar h2{margin:0;font-size:20px}
+.topbar small{color:var(--muted)}
+.content{
+  max-width:1250px;
+  margin:auto;
+  padding:28px;
+}
+.page{display:none}
+.page.active{display:block}
+.heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-bottom:22px;
+}
+.heading h1{font-size:26px;margin:0 0 7px}
+.heading p{color:var(--muted);margin:0;font-size:14px}
+.btn{
+  padding:11px 16px;
+  border:0;
+  border-radius:8px;
+  color:white;
+  background:var(--accent);
+  font-weight:bold;
+}
+.btn.secondary{background:#34425c}
+.btn.danger{background:#9e3d54}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+  margin-bottom:25px;
+}
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:19px;
+  min-width:0;
+}
+.stat-label{color:var(--muted);font-size:13px}
+.stat-number{font-size:30px;font-weight:bold;margin-top:12px}
+.stat-icon{font-size:22px}
+.section-title{font-size:17px;margin:0 0 17px}
+.channels{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  margin-bottom:25px;
+}
+.channel{
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px;
+}
+.channel h3{margin:8px 0}
+.channel p{color:var(--muted);font-size:13px}
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+}
+.field.full{grid-column:1/-1}
+label{
+  display:block;
+  color:#cbd5e1;
+  font-size:13px;
+  margin-bottom:8px;
+}
+input,select,textarea{
+  width:100%;
+  padding:12px;
+  background:#101a2b;
+  border:1px solid var(--border);
+  border-radius:8px;
+  color:white;
+  outline:none;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--accent);
+}
+textarea{min-height:110px;resize:vertical}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.filters{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:17px;
+}
+.filters input{flex:1;min-width:180px}
+.filters select{width:auto;min-width:160px}
+.project-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+.project h3{margin:0 0 10px;overflow-wrap:anywhere}
+.project p{color:var(--muted);font-size:13px;line-height:1.5}
+.meta{font-size:12px;color:var(--muted)}
+.status{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  background:#34345d;
+  color:#d2cfff;
+  font-size:11px;
+  margin:12px 0;
+}
+.empty{
+  color:var(--muted);
+  padding:30px;
+  text-align:center;
+  border:1px dashed var(--border);
+  border-radius:10px;
+  grid-column:1/-1;
+}
+.help{color:var(--muted);font-size:13px;line-height:1.6}
+.mobile-brand{display:none}
+@media(max-width:950px){
+  .sidebar{width:205px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+  .app{display:block}
+  .sidebar{
+    display:none;
+  }
+  .mobile-brand{
+    display:block;
+    font-size:18px;
+    font-weight:bold;
+  }
+  .topbar{padding:16px}
+  .topbar h2{font-size:16px}
+  .content{padding:17px}
+  .heading h1{font-size:22px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card{padding:14px}
+  .stat-number{font-size:25px}
+  .channels,.project-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .filters{display:grid;grid-template-columns:1fr}
+  .filters select{width:100%}
+  .mobile-nav{
+    position:sticky;
+    bottom:0;
+    display:flex;
+    justify-content:space-around;
+    background:#151e31;
+    border-top:1px solid var(--border);
+    padding:9px 2px;
+    z-index:5;
+  }
+  .mobile-nav button{
+    border:0;
+    background:none;
+    color:#bdc8dc;
+    font-size:11px;
+    padding:7px 3px;
+  }
+  .mobile-nav button.active{color:#a99fff}
+}
+@media(min-width:651px){
+  .mobile-nav{display:none}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+  <div class="brand">🎬 Creator <span>Hub</span></div>
+  <div class="tagline">Your YouTube production workspace</div>
+
+  <div class="nav-title">Workspace</div>
+  <div class="nav">
+    <button class="active" data-page="dashboard">🏠 Dashboard</button>
+    <button data-page="create">➕ Create Project</button>
+    <button data-page="projects">📁 All Projects</button>
+  </div>
+
+  <div class="nav-title">Your Channels</div>
+  <div class="nav">
+    <button data-channel="The Quirk Paradox">🇬🇧 English Channel</button>
+    <button data-channel="Kannada Channel">🇮🇳 Kannada Channel</button>
+  </div>
+
+  <div class="nav-title">Tools</div>
+  <div class="nav">
+    <button data-page="backup">💾 Backup & Export</button>
+  </div>
+</aside>
+
+<div class="main">
+<header class="topbar">
+  <div class="mobile-brand">🎬 Creator Hub</div>
+  <h2 id="pageTitle">Dashboard</h2>
+  <small>Creator Workspace</small>
+</header>
+
+<main class="content">
+
+<section class="page active" id="dashboard">
+  <div class="heading">
+    <div>
+      <h1>Welcome, Creator! 👋</h1>
+      <p>Manage your English and Kannada YouTube production.</p>
+    </div>
+    <button class="btn" onclick="showPage('create')">+ New Project</button>
+  </div>
+
+  <div class="stats">
+    <div class="card">
+      <div class="stat-icon">📁</div>
+      <div class="stat-label">Total Projects</div>
+      <div class="stat-number" id="total">0</div>
+    </div>
+    <div class="card">
+      <div class="stat-icon">🎞️</div>
+      <div class="stat-label">Long Videos</div>
+      <div class="stat-number" id="long">0</div>
+    </div>
+    <div class="card">
+      <div class="stat-icon">📱</div>
+      <div class="stat-label">Shorts</div>
+      <div class="stat-number" id="shorts">0</div>
+    </div>
+    <div class="card">
+      <div class="stat-icon">✅</div>
+      <div class="stat-label">Completed</div>
+      <div class="stat-number" id="done">0</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Your Channels</h2>
+  <div class="channels">
+    <div class="channel">
+      <div>🇬🇧 English</div>
+      <h3>The Quirk Paradox</h3>
+      <p>Psychology, human quirks and surprising discoveries.</p>
+      <button class="btn" onclick="openChannel('The Quirk Paradox')">Open Channel</button>
+    </div>
+    <div class="channel">
+      <div>🇮🇳 Kannada</div>
+      <h3>Kannada Channel</h3>
+      <p>Kannada storytelling, suspense and science-fiction.</p>
+      <button class="btn" onclick="openChannel('Kannada Channel')">Open Channel</button>
+    </div>
+  </div>
+
+  <h2 class="section-title">Recent Projects</h2>
+  <div class="project-grid" id="recent"></div>
+</section>
+
+<section class="page" id="create">
+  <div class="heading">
+    <div>
+      <h1>Create a Project</h1>
+      <p>Save your complete video production material.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <form id="projectForm">
+      <div class="form-grid">
+
+        <div class="field">
+          <label>Channel</label>
+          <select id="channel">
+            <option>The Quirk Paradox</option>
+            <option>Kannada Channel</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Video Format</label>
+          <select id="format">
+            <option>Long Video</option>
+            <option>Shorts</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label>Video Title / Topic *</label>
+          <input id="title" required placeholder="Enter your video topic">
+        </div>
+
+        <div class="field full">
+          <label>Script / Story</label>
+          <textarea id="script" placeholder="Write your narration or complete story..."></textarea>
+        </div>
+
+        <div class="field full">
+          <label>Image Generation Prompts</label>
+          <textarea id="image" placeholder="Save your image prompts here..."></textarea>
+        </div>
+
+        <div class="field full">
+          <label>Video Generation Prompts</label>
+          <textarea id="video" placeholder="Save your video prompts here..."></textarea>
+        </div>
+
+        <div class="field">
+          <label>Thumbnail Prompt</label>
+          <textarea id="thumbnail" placeholder="Thumbnail instructions..."></textarea>
+        </div>
+
+        <div class="field">
+          <label>YouTube Description / SEO</label>
+          <textarea id="seo" placeholder="Description, hashtags and keywords..."></textarea>
+        </div>
+
+        <div class="field">
+          <label>Production Status</label>
+          <select id="status">
+            <option>Planning</option>
+            <option>Script Ready</option>
+            <option>Production</option>
+            <option>Editing</option>
+            <option>Ready to Publish</option>
+            <option>Completed</option>
+          </select>
+        </div>
+
+      </div>
+      <div class="actions">
+        <button class="btn" type="submit">Save Project</button>
+        <button class="btn secondary" type="reset">Clear Form</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="page" id="projects">
+  <div class="heading">
+    <div>
+      <h1>My Projects</h1>
+      <p>Find and manage your video projects.</p>
+    </div>
+    <button class="btn" onclick="showPage('create')">+ Create</button>
+  </div>
+
+  <div class="filters">
+    <input id="search" placeholder="🔍 Search projects..." oninput="renderProjects()">
+    <select id="channelFilter" onchange="renderProjects()">
+      <option value="All">All Channels</option>
+      <option>The Quirk Paradox</option>
+      <option>Kannada Channel</option>
+    </select>
+    <select id="formatFilter" onchange="renderProjects()">
+      <option value="All">All Formats</option>
+      <option>Long Video</option>
+      <option>Shorts</option>
+    </select>
+  </div>
+
+  <div class="project-grid" id="projectList"></div>
+</section>
+
+<section class="page" id="backup">
+  <div class="heading">
+    <div>
+      <h1>Backup & Export</h1>
+      <p>Keep a separate copy of your project data.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h2>💾 Protect Your Projects</h2>
+    <p class="help">Your projects are currently saved in this browser on this device. Download a backup regularly. Browser storage does not automatically sync between your phone and desktop.</p>
+    <div class="actions">
+      <button class="btn" onclick="exportData()">Download Backup</button>
+      <button class="btn secondary" onclick="document.getElementById('importFile').click()">Restore Backup</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden onchange="importData(event)">
+    </div>
+  </div>
+</section>
+
+</main>
+
+<nav class="mobile-nav">
+  <button class="active" data-page="dashboard">🏠<br>Home</button>
+  <button data-page="create">➕<br>Create</button>
+  <button data-page="projects">📁<br>Projects</button>
+  <button data-page="backup">💾<br>Backup</button>
+</nav>
+</div>
+</div>
+
+<script>
+const KEY="creatorHubProjects";
+let projects=[];
+
+try{
+  projects=JSON.parse(localStorage.getItem(KEY)||"[]");
+  if(!Array.isArray(projects))projects=[];
+}catch(e){projects=[];}
+
+function persist(){
+  localStorage.setItem(KEY,JSON.stringify(projects));
+  render();
+}
+
+function showPage(name){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(name).classList.add("active");
+
+  document.querySelectorAll("[data-page]").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===name);
+  });
+
+  const names={
+    dashboard:"Dashboard",
+    create:"Create Project",
+    projects:"All Projects",
+    backup:"Backup & Export"
+  };
+  document.getElementById("pageTitle").textContent=names[name];
+  if(name==="projects")renderProjects();
+  window.scrollTo(0,0);
+}
+
+document.querySelectorAll("[data-page]").forEach(b=>{
+  b.addEventListener("click",()=>showPage(b.dataset.page));
+});
+
+document.querySelectorAll("[data-channel]").forEach(b=>{
+  b.addEventListener("click",()=>openChannel(b.dataset.channel));
+});
+
+function openChannel(channel){
+  showPage("projects");
+  document.getElementById("channelFilter").value=channel;
+  renderProjects();
+}
+
+document.getElementById("projectForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const project={
+    id:Date.now().toString(),
+    channel:channel.value,
+    format:format.value,
+    title:title.value.trim(),
+    script:script.value,
+    image:image.value,
+    video:video.value,
+    thumbnail:thumbnail.value,
+    seo:seo.value,
+    status:status.value,
+    date:new Date().toISOString()
+  };
+
+  projects.unshift(project);
+  persist();
+  this.reset();
+  alert("Your project has been saved!");
+  showPage("projects");
+});
+
+function render(){
+  document.getElementById("total").textContent=projects.length;
+  document.getElementById("long").textContent=projects.filter(p=>p.format==="Long Video").length;
+  document.getElementById("shorts").textContent=projects.filter(p=>p.format==="Shorts").length;
+  document.getElementById("done").textContent=projects.filter(p=>p.status==="Completed").length;
+
+  const recent=document.getElementById("recent");
+  recent.innerHTML="";
+
+  if(!projects.length){
+    recent.innerHTML='<div class="empty">Your first project will appear here.</div>';
+  }else{
+    projects.slice(0,4).forEach(p=>recent.appendChild(makeCard(p)));
+  }
+  renderProjects();
+}
+
+function makeCard(p){
+  const card=document.createElement("div");
+  card.className="card project";
+
+  const heading=document.createElement("h3");
+  heading.textContent=p.title;
+
+  const meta=document.createElement("div");
+  meta.className="meta";
+  meta.textContent=p.channel+" · "+p.format;
+
+  const statusTag=document.createElement("span");
+  statusTag.className="status";
+  statusTag.textContent=p.status;
+
+  const summary=document.createElement("p");
+  summary.textContent="Script: "+(p.script?"Added":"Not added")+
+    " · Image prompts: "+(p.image?"Added":"Not added")+
+    " · Video prompts: "+(p.video?"Added":"Not added");
+
+  const actions=document.createElement("div");
+  actions.className="actions";
+
+  const copy=document.createElement("button");
+  copy.className="btn secondary";
+  copy.textContent="Copy";
+  copy.onclick=()=>copyProject(p.id);
+
+  const del=document.createElement("button");
+  del.className="btn danger";
+  del.textContent="Delete";
+  del.onclick=()=>deleteProject(p.id);
+
+  actions.append(copy,del);
+  card.append(heading,meta,statusTag,summary,actions);
+  return card;
+}
+
+function renderProjects(){
+  const area=document.getElementById("projectList");
+  if(!area)return;
+  area.innerHTML="";
+
+  const search=document.getElementById("search").value.toLowerCase();
+  const channel=document.getElementById("channelFilter").value;
+  const format=document.getElementById("formatFilter").value;
+
+  const results=projects.filter(p=>
+    p.title.toLowerCase().includes(search)&&
+    (channel==="All"||p.channel===channel)&&
+    (format==="All"||p.format===format)
+  );
+
+  if(!results.length){
+    area.innerHTML='<div class="empty">No matching projects found.</div>';
+    return;
+  }
+  results.forEach(p=>area.appendChild(makeCard(p)));
