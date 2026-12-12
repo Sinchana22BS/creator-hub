@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101525">
+  <title>All Projects | Creator Hub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+  <script src="js/projects.js" defer></script>
+  <script src="js/backup.js" defer></script>
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a class="brand" href="index.html">🎬 Creator Hub</a>
+      <nav class="side-nav">
+        <a class="nav-link" href="index.html">🏠 Dashboard</a>
+        <a class="nav-link active" href="projects.html">📁 All Projects</a>
+        <a class="nav-link" href="create.html">➕ Create Project</a>
+        <a class="nav-link" href="channels.html">📺 My Channel</a>
+      </nav>
+      <div class="sidebar-note">
+        <strong>Your creative workspace</strong>
+        <p>All your content ideas in one place.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">YOUR CONTENT LIBRARY</p>
+          <h1>All Projects</h1>
+          <p class="muted">Search, filter and manage your YouTube projects.</p>
+        </div>
+        <a class="button primary" href="create.html">＋ New Project</a>
+      </header>
+
+      <section class="section filter-panel">
+        <div class="filter-grid">
+          <div class="field">
+            <label for="searchProjects">Search projects</label>
+            <input id="searchProjects" type="search" placeholder="Search by project title...">
+          </div>
+          <div class="field">
+            <label for="typeFilter">Content type</label>
+            <select id="typeFilter">
+              <option value="all">All types</option>
+              <option value="Long Video">Long Video</option>
+              <option value="Shorts">Shorts</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="statusFilter">Status</label>
+            <select id="statusFilter">
+              <option value="all">All statuses</option>
+              <option value="Idea">Idea</option>
+              <option value="Planning">Planning</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-footer">
+          <span id="projectCount" class="muted">0 projects</span>
+          <button class="button small secondary" type="button" onclick="clearProjectFilters()">Clear Filters</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div id="projectsList" class="project-grid"></div>
+        <div id="emptyProjects" class="empty-state" hidden>
+          <div>📂</div>
+          <h2>No projects found</h2>
+          <p>Try changing your filters or create your first project.</p>
+          <a class="button primary" href="create.html">Create Project</a>
+        </div>
+      </section>
+
+      <section class="section backup-panel">
+        <div>
+          <h2>Backup &amp; Restore</h2>
+          <p class="muted">Save a copy of your projects or restore a previous backup.</p>
+        </div>
+        <div class="backup-actions">
+          <button class="button secondary" type="button" onclick="exportBackup()">⬇ Export</button>
+          <label class="button secondary file-button" for="backupFile">⬆ Restore</label>
+          <input id="backupFile" type="file" accept=".json,application/json" hidden onchange="importBackup(event)">
+        </div>
+      </section>
+
+      <footer class="footer">Creator Hub · Your ideas, organized.</footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav">
+    <a href="index.html">🏠<span>Home</span></a>
+    <a class="active" href="projects.html">📁<span>Projects</span></a>
+    <a href="create.html">➕<span>Create</span></a>
+    <a href="channels.html">📺<span>Channel</span></a>
+  </nav>
+</body>
+</html>
