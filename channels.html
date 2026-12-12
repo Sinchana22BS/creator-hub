@@ -1,122 +1,137 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101525">
-  <title>My Channel | Creator Hub</title>
+  <title>Manage Channels | Creator Hub">
+
   <link rel="stylesheet" href="css/style.css">
+
   <script src="js/app.js" defer></script>
-  <script src="js/projects.js" defer></script>
+  <script src="js/channels.js" defer></script>
 </head>
+
 <body>
-  <div class="app-layout">
-    <aside class="sidebar">
-      <a class="brand" href="index.html">🎬 Creator Hub</a>
-      <nav class="side-nav">
-        <a class="nav-link" href="index.html">🏠 Dashboard</a>
-        <a class="nav-link" href="projects.html">📁 All Projects</a>
-        <a class="nav-link" href="create.html">➕ Create Project</a>
-        <a class="nav-link active" href="channels.html">📺 My Channel</a>
-      </nav>
-      <div class="sidebar-note">
-        <strong>Build your channel</strong>
-        <p>Keep your video ideas organized and ready to create.</p>
+<div class="app-layout">
+
+  <aside class="sidebar">
+    <a class="brand" href="index.html">🎬 Creator Hub</a>
+
+    <nav class="side-nav">
+      <a class="nav-link" href="index.html">🏠 Dashboard</a>
+      <a class="nav-link" href="projects.html">📁 All Projects</a>
+      <a class="nav-link" href="create.html">➕ Create Project</a>
+      <a class="nav-link active" href="channels.html">📺 My Channels</a>
+    </nav>
+
+    <div class="sidebar-note">
+      <strong>Manage your channels</strong>
+      <p>Organize projects across all your YouTube channels.</p>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">CHANNEL MANAGEMENT</p>
+        <h1>My YouTube Channels</h1>
+        <p class="muted">Add and manage all your YouTube channels in one place.</p>
       </div>
-    </aside>
 
-    <main class="main-content">
-      <header class="topbar">
+      <a class="button primary" href="create.html">＋ New Project</a>
+    </header>
+
+    <section class="section">
+      <div class="section-heading">
         <div>
-          <p class="eyebrow">CHANNEL WORKSPACE</p>
-          <h1>My Channel</h1>
-          <p class="muted">Manage your YouTube content planning.</p>
+          <h2>Add or Update Channel</h2>
+          <p class="muted">Enter your YouTube channel details below.</p>
         </div>
-        <a class="button primary" href="create.html">＋ New Project</a>
-      </header>
+      </div>
 
-      <section class="section">
-        <article class="channel-feature">
-          <div class="channel-avatar large">🧠</div>
-          <div class="channel-info">
-            <p class="eyebrow">ENGLISH YOUTUBE CHANNEL</p>
-            <h2>The Quirk Paradox</h2>
-            <p>Daily Psychology &amp; Human Quirks</p>
-            <p class="muted">Understand the Unusual. Discover the Human.</p>
-            <div class="channel-actions">
-              <a class="button primary" href="https://youtube.com/@thequirkparadox" target="_blank" rel="noopener noreferrer">▶ Open YouTube Channel</a>
-              <a class="button secondary" href="projects.html?channel=The%20Quirk%20Paradox">📁 Manage Projects</a>
-            </div>
-          </div>
-        </article>
-      </section>
+      <form id="channelForm" class="form-card">
 
-      <section class="stats-grid">
-        <article class="stat-card">
-          <span class="stat-icon">📁</span>
-          <p>Total Projects</p>
-          <h2 id="totalProjects">0</h2>
-        </article>
-        <article class="stat-card">
-          <span class="stat-icon">🎬</span>
-          <p>Long Videos</p>
-          <h2 id="longVideos">0</h2>
-        </article>
-        <article class="stat-card">
-          <span class="stat-icon">⚡</span>
-          <p>Shorts</p>
-          <h2 id="shortVideos">0</h2>
-        </article>
-        <article class="stat-card">
-          <span class="stat-icon">✅</span>
-          <p>Completed</p>
-          <h2 id="completedProjects">0</h2>
-        </article>
-      </section>
+        <input type="hidden" id="channelId">
 
-      <section class="section">
-        <div class="section-heading">
-          <div>
-            <h2>Content Focus</h2>
-            <p class="muted">The direction of The Quirk Paradox.</p>
-          </div>
+        <div class="form-group">
+          <label for="channelName">Channel Name *</label>
+          <input
+            type="text"
+            id="channelName"
+            placeholder="Enter channel name"
+            required>
         </div>
-        <div class="info-grid">
-          <article class="info-card">
-            <span>🧩</span>
-            <h3>Human Quirks</h3>
-            <p>Strange, funny and relatable everyday human behaviours.</p>
-          </article>
-          <article class="info-card">
-            <span>🔬</span>
-            <h3>Psychology</h3>
-            <p>Scientific explanations behind unusual human behaviour.</p>
-          </article>
-          <article class="info-card">
-            <span>💡</span>
-            <h3>Surprising Insights</h3>
-            <p>Curious facts and unexpected perspectives about everyday life.</p>
-          </article>
-        </div>
-      </section>
 
-      <section class="section backup-panel">
+        <div class="form-group">
+          <label for="channelUrl">YouTube Channel URL</label>
+          <input
+            type="url"
+            id="channelUrl"
+            placeholder="https://youtube.com/@yourchannel">
+        </div>
+
+        <div class="form-group">
+          <label for="channelLanguage">Channel Language</label>
+          <input
+            type="text"
+            id="channelLanguage"
+            placeholder="Example: English, Kannada, Hindi">
+        </div>
+
+        <div class="form-group">
+          <label for="channelDescription">Channel Description / Niche</label>
+          <textarea
+            id="channelDescription"
+            rows="3"
+            placeholder="Describe your channel content"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="button primary">
+            Add Channel
+          </button>
+
+          <button
+            type="button"
+            id="cancelEdit"
+            class="button secondary"
+            hidden>
+            Cancel
+          </button>
+        </div>
+
+      </form>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
         <div>
-          <h2>Channel projects</h2>
-          <p class="muted">Open your project library to manage all planned videos and Shorts.</p>
+          <h2>Your Channels</h2>
+          <p class="muted">All your registered YouTube channels appear here.</p>
         </div>
-        <a class="button primary" href="projects.html?channel=The%20Quirk%20Paradox">View Channel Projects →</a>
-      </section>
+      </div>
 
-      <footer class="footer">Creator Hub · Your ideas, organized.</footer>
-    </main>
-  </div>
+      <div id="channelsList" class="project-grid">
+        <p>Loading channels...</p>
+      </div>
+    </section>
 
-  <nav class="mobile-nav">
-    <a href="index.html">🏠<span>Home</span></a>
-    <a href="projects.html">📁<span>Projects</span></a>
-    <a href="create.html">➕<span>Create</span></a>
-    <a class="active" href="channels.html">📺<span>Channel</span></a>
-  </nav>
+    <footer class="footer">
+      Creator Hub · Manage all your channels in one place.
+    </footer>
+
+  </main>
+</div>
+
+<nav class="mobile-nav">
+  <a href="index.html">🏠<span>Home</span></a>
+  <a href="projects.html">📁<span>Projects</span></a>
+  <a href="create.html">➕<span>Create</span></a>
+  <a class="active" href="channels.html">📺<span>Channels</span></a>
+</nav>
+
 </body>
 </html>
