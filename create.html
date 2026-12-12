@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101525">
+  <title>Create Project | Creator Hub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+  <script src="js/projects.js" defer></script>
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a class="brand" href="index.html">🎬 Creator Hub</a>
+      <nav class="side-nav">
+        <a class="nav-link" href="index.html">🏠 Dashboard</a>
+        <a class="nav-link" href="projects.html">📁 All Projects</a>
+        <a class="nav-link active" href="create.html">➕ Create Project</a>
+        <a class="nav-link" href="channels.html">📺 My Channel</a>
+      </nav>
+      <div class="sidebar-note">
+        <strong>Every great video starts with an idea.</strong>
+        <p>Save your next idea here.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">CONTENT PLANNER</p>
+          <h1 id="formHeading">Create Project</h1>
+          <p class="muted">Add details about your next YouTube video.</p>
+        </div>
+        <a class="button secondary" href="projects.html">← Back to Projects</a>
+      </header>
+
+      <section class="form-panel">
+        <form id="projectForm">
+          <div class="field">
+            <label for="projectTitle">Project Title *</label>
+            <input id="projectTitle" name="title" type="text" maxlength="120" placeholder="Enter your video title" required>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="projectChannel">Channel</label>
+              <select id="projectChannel" name="channel">
+                <option value="The Quirk Paradox">The Quirk Paradox</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="projectType">Content Type *</label>
+              <select id="projectType" name="type" required>
+                <option value="Long Video">Long Video</option>
+                <option value="Shorts">Shorts</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="projectStatus">Project Status</label>
+              <select id="projectStatus" name="status">
+                <option value="Idea">Idea</option>
+                <option value="Planning">Planning</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="projectDate">Target Upload Date</label>
+              <input id="projectDate" name="date" type="date">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="projectNotes">Notes / Video Idea / Script Details</label>
+            <textarea id="projectNotes" name="notes" rows="7" maxlength="10000" placeholder="Write your idea, story outline, script notes, scene details or reminders..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button class="button primary" type="submit" id="saveProjectButton">Save Project</button>
+            <a class="button secondary" href="projects.html">Cancel</a>
+          </div>
+          <p class="form-help">Your project is saved in this browser on this device.</p>
+        </form>
+      </section>
+
+      <footer class="footer">Creator Hub · Your ideas, organized.</footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav">
+    <a href="index.html">🏠<span>Home</span></a>
+    <a href="projects.html">📁<span>Projects</span></a>
+    <a class="active" href="create.html">➕<span>Create</span></a>
+    <a href="channels.html">📺<span>Channel</span></a>
+  </nav>
+</body>
+</html>
